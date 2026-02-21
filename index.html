@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAI (Smart-Audit-Intelligence) – Global Freight Audit Excellence</title>
+  <meta name="description" content="SAI (Smart-Audit-Intelligence) provides global freight bill audit, freight pay services, and analytics to reduce logistics cost leakage and improve compliance." />
+  <link rel="canonical" href="https://www.example.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SAI (Smart-Audit-Intelligence) – Global Freight Audit Excellence" />
+  <meta property="og:description" content="Freight audit, freight pay, and analytics for global supply chains." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.example.com/" />
+  <meta property="og:image" content="https://www.example.com/og-image.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" />
+
+  <style>
+    :root{
+      --bg:#0a2438;           /* Deep navy */
+      --ink:#0c1b2a;          /* Dark text */
+      --brand:#1fb6ff;        /* Accent teal/blue */
+      --muted:#6b7a90;        /* Secondary text */
+      --panel:#0f3047;        /* Hero panel */
+      --light:#f7f9fc;        /* Light bg */
+      --white:#ffffff;
+      --radius:14px;
+      --maxw:1140px;
+      --shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink); background: var(--white);
+    }
+    /* Header */
+    .topbar {
+      position: sticky; top:0; z-index:1000; backdrop-filter: saturate(1.2) blur(8px);
+      background: rgba(255,255,255,.85); border-bottom: 1px solid #e6edf5;
+    }
+    .wrap { max-width: var(--maxw); margin:auto; padding: 0 20px; }
+    .nav {
+      display:flex; align-items:center; justify-content:space-between; height:64px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); }
+    .logo {
+      width:36px; height:36px; border-radius:8px; background: linear-gradient(135deg, var(--brand), #00d1b2);
+      display:grid; place-items:center; color:white; font-weight:700;
+    }
+    .navlinks a {
+      margin-left:20px; text-decoration:none; color:var(--ink); font-weight:600;
+    }
+    .navlinks a:hover { color: var(--brand); }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(1000px 600px at 80% -10%, #1a5a80 0%, transparent 60%), 
+                  radial-gradient(1000px 600px at -10% 10%, #123a54 0%, transparent 60%),
+                  var(--bg);
+      color: var(--white);
+      padding: 96px 20px 72px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero .content { max-width: var(--maxw); margin:auto; display:grid; grid-template-columns: 1.1fr .9fr; gap:40px; align-items:center; }
+    .kicker { text-transform: uppercase; letter-spacing:.12em; color:#a9c7da; font-weight:700; font-size:12px; }
+    h1 { font-size: clamp(32px, 4.5vw, 56px); line-height:1.05; margin:10px 0 16px; }
+    .sub {
+      font-size: clamp(16px, 2vw, 20px); color:#d6e6f1; max-width: 56ch;
+    }
+    .cta { margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn {
+      appearance:none; border:none; border-radius: 12px; padding: 14px 20px; font-weight:700; cursor:pointer;
+    }
+    .btn.primary { background: var(--brand); color:white; box-shadow: var(--shadow); }
+    .btn.ghost { background: transparent; color:#d6e6f1; border:1.5px solid #3e6c86; }
+    .heroCard {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.15); border-radius: var(--radius); padding:24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    .heroGrid { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:10px; }
+    .stat {
+      background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+      border-radius:12px; padding:16px; text-align:center; color:#e8f2f8;
+    }
+    .stat .big { font-size:28px; font-weight:800; color:white; }
+
+    /* Sections */
+    section { padding: 72px 20px; }
+    .section-inner { max-width: var(--maxw); margin:auto; }
+    .section-title { font-size: clamp(24px, 3vw, 36px); margin:0 0 10px; }
+    .section-sub { color: var(--muted); max-width: 70ch; }
+
+    /* Services grid */
+    .grid { display:grid; gap:20px; }
+    @media (min-width: 860px) { .grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--light); border:1px solid #e6edf5; border-radius: var(--radius); padding:22px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin-top:0; }
+    .pill { display:inline-block; padding:6px 10px; border-radius:999px; background:#e6f6ff; color:#046; font-weight:700; font-size:12px; }
+
+    /* Split layouts */
+    .split { display:grid; gap:28px; }
+    @media (min-width: 960px) { .split { grid-template-columns: 1.1fr .9fr; } }
+
+    /* Testimonials / logos */
+    .logos { display:flex; gap:32px; flex-wrap:wrap; align-items:center; opacity:.8; }
+
+    /* Contact */
+    form { display:grid; gap:14px; max-width:640px; }
+    input, textarea, select {
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid #d6e3ef; font-size:16px;
+    }
+    textarea { min-height:120px; resize:vertical; }
+    .small { font-size:12px; color: var(--muted); }
+
+    /* Footer */
+    footer { background:#071724; color:#c7d5e4; }
+    .footgrid { display:grid; gap:24px; }
+    @media (min-width: 860px){ .footgrid { grid-template-columns: 1.2fr .8fr .8fr; } }
+    .foot a { color:#c7d5e4; text-decoration:none; }
+    .foot a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a href="#main" class="sr-only">Skip to content</a>
+
+  <!-- Top Navigation -->
+  <header class="topbar" role="banner" aria-label="Primary">
+    <div class="wrap nav">
+      <a href="#" class="brand" aria-label="SAI (Smart-Audit-Intelligence) Home">
+        <div class="logo" aria-hidden="true">S</div>
+        <strong>SAI (Smart-Audit-Intelligence)</strong><span style="color:#6b7a90">Global Freight Audit and Payment (FAP)</span>
+      </a>
+      <nav class="navlinks" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#results">Results</a>
+        <a href="#contact" class="btn primary" style="padding:8px 14px;">Request a Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home" role="region" aria-label="Hero">
+    <div class="content">
+      <div>
+        <div class="kicker">Global Logistics • Audit • Analytics</div>
+        <h1>Global Freight Audit Excellence</h1>
+        <p class="sub">We help enterprises eliminate billing leakages, ensure carrier compliance, and unlock analytics‑driven cost optimization across parcel, LTL, TL, ocean, and air.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact" aria-label="Request a Demo">Request a Demo</a>
+          <a class="btn ghost" href="#services" aria-label="Explore Services">Explore Services</a>
+        </div>
+      </div>
+
+      <aside class="heroCard" aria-label="Quick highlights">
+        <div class="pill" aria-hidden="true">Why SAI (Smart-Audit-Intelligence)</div>
+        <ul>
+          <li>Pre‑ & post‑audit coverage with automated exception handling</li>
+          <li>Freight pay governance and reconciliation</li>
+          <li>Lane‑level analytics & benchmarks</li>
+        </ul>
+        <div class="heroGrid">
+          <div class="stat"><div class="big">15+ yrs</div><div>Experience</div></div>
+          <div class="stat"><div class="big">Multi Modes</div><div>Express • Parcel • LTL • TL • Ocean • Air</div></div>
+          <div class="stat"><div class="big">Global</div><div>Multi‑currency (USD/INR/MYR/HKD/SGD) & Multi regions (APAC,EMEA,North America,LATAM</div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- Services -->
+    <section id="services" aria-labelledby="services-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="services-title">Services</h2>
+        <p class="section-sub">Modular services you can adopt individually or as an end‑to‑end managed solution.</p>
+
+        <div class="grid cols-3" style="margin-top:26px;">
+          <article class="card">
+            <h3>Freight Bill Audit</h3>
+            <p>Rate validation, duplicate detection, accessorial checks, and documentation verification across all modes.</p>
+            <ul>
+              <li>Contract & tariff validation</li>
+              <li>Accessorial & surcharge audit</li>
+              <li>Automated exception reporting</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Freight Pay Services</h3>
+            <p>Accurate, on‑time payments with reconciliation, exception workflows, and carrier support.</p>
+            <ul>
+              <li>Invoice capture & digitization</li>
+              <li>Multi‑currency disbursements</li>
+              <li>Audit trail & SOX compliance</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Freight Spend Analytics</h3>
+            <p>Turn data into decisions with dashboards, lane analysis, and predictive insights.</p>
+            <ul>
+              <li>Lane‑level and carrier KPIs</li>
+              <li>Trend, variance & root cause</li>
+              <li>Executive and ops dashboards</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Benchmarking & Contracts</h3>
+            <p>Market benchmarks and contract support to strengthen negotiations and routing guides.</p>
+            <ul>
+              <li>Competitive rate benchmarks</li>
+              <li>Contract review & guidance</li>
+              <li>Routing optimization support</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Compliance & Governance</h3>
+            <p>Policy alignment, KPI tracking, and defensible audit trails.</p>
+            <ul>
+              <li>SLA & KPI monitoring</li>
+              <li>Dispute governance</li>
+              <li>Documentation validation</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Advisory & PMO</h3>
+            <p>Change management, process design, and implementation oversight for freight finance transformations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-inner split">
+        <div>
+          <h2 class="section-title" id="about-title">About SAI (Smart-Audit-Intelligence)</h2>
+          <p class="section-sub">SAI (Smart-Audit-Intelligence) brings 15+ years of global freight audit and payment leadership, helping enterprises reduce cost leakage, improve accuracy, and gain full visibility across their transportation spend.</p>
+          <ul>
+            <li>Coverage across Parcel, LTL, TL, Ocean & Air</li>
+            <li>Pre‑ and post‑audit controls with measurable recovery</li>
+            <li>Analytics‑first approach with pragmatic execution</li>
+          </ul>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Talk to SAI (Smart-Audit-Intelligence)</a>
+            <a class="btn ghost" href="#results">See Results</a>
+          </div>
+        </div>
+        <aside class="card">
+          <h3>Your Expert</h3>
+          <p><strong>V. Sai Kishore</strong> — Senior Manager, Pricing & Freight Audit. Specializes in freight bill accuracy, freight pay governance, and data‑driven optimization.</p>
+          <p class="small">Hyderabad • Works with global supply chains.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Results / Case highlights -->
+    <section id="results" aria-labelledby="results-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="results-title">Results</h2>
+        <p class="section-sub">Examples of measurable outcomes delivered through robust audit and analytics.</p>
+
+        <div class="grid cols-3" style="margin-top:20px;">
+          <article class="card">
+            <h3>Cost Recovery</h3>
+            <p>Recovered significant overcharges by validating accessorials and correcting misrated invoices.</p>
+            <p class="pill">Billing accuracy ↑</p>
+          </article>
+          <article class="card">
+            <h3>Visibility & Control</h3>
+            <p>Unified dashboards enabled carrier performance tracking and improved budget predictability.</p>
+            <p class="pill">Forecasting ↑</p>
+          </article>
+          <article class="card">
+            <h3>Payment Efficiency</h3>
+            <p>Standardized exception workflows reduced aging and improved carrier relationships.</p>
+            <p class="pill">On‑time pay ↑</p>
+          </article>
+        </div>
+
+        <div class="logos" style="margin-top:28px;">
+          <span class="small">*Client logos/NDAs available upon request</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-inner split">
+        <div>
+          <h2 class="section-title" id="contact-title">Request a Demo</h2>
+          <p class="section-sub">Tell us about your lanes, modes, and current challenges. We’ll respond within one business day.</p>
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-describedby="contact-note">
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="sr-only"><label>Don’t fill this out if you’re human: <input name="bot-field" /></label></p>
+
+            <label>
+              Name
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label>
+              Work Email
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+            <label>
+              Company
+              <input type="text" name="company" autocomplete="organization" />
+            </label>
+            <label>
+              Primary Modes
+              <select name="modes" aria-label="Primary transport modes">
+                <option>Parcel</option>
+                <option>LTL</option>
+                <option>TL</option>
+                <option>Ocean</option>
+                <option>Air</option>
+                <option>Multi‑modal</option>
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea name="message" placeholder="Share your lanes, volumes, pain points…"></textarea>
+            </label>
+            <button class="btn primary" type="submit">Send Request</button>
+            <p id="contact-note" class="small">Or write to <a href="mailto:saiterasoft@gmail.com">saiterasoft@gmail.com</a> • Call/WhatsApp: +91‑8978194049</p>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3>Capabilities Deck</h3>
+          <p>Get a concise overview of our audit coverage, governance model, and analytics modules.</p>
+          <a class="btn ghost" href="/SAI (Smart-Audit-Intelligence)-Capabilities.pdf" aria-label="Download Capability Deck">Download PDF</a>
+          <hr />
+          <h3>Office</h3>
+          <p>Hyderabad, Telangana • Serving global clients</p>
+          <p class="small">Mon–Fri • 9:00–18:00 IST</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <section class="section-inner foot">
+      <div class="footgrid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div class="logo" aria-hidden="true">S</div>
+            <div>
+              <strong>SAI (Smart-Audit-Intelligence)</strong><br/>
+              <span class="small">Global Freight Audit & Freight Pay Solutions FAP</span>
+            </div>
+          </div>
+          <p class="small">© <span id="year"></span> SAI (Smart-Audit-Intelligence). All rights reserved.</p>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <p><a href="#services">Services</a> • <a href="#about">About</a> • <a href="#results">Results</a> • <a href="#contact">Contact</a></p>
+        </div>
+        <div>
+          <h4>Compliance</h4>
+          <p class="small">SOX‑ready audit trails • Data privacy by design • Role‑based access</p>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+  <!-- JSON‑LD: Organization & Services -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SAI (Smart-Audit-Intelligence)",
+    "url": "https://www.example.com/",
+    "logo": "https://www.example.com/logo.png",
+    "description": "Global freight bill audit, freight pay services, and analytics.",
+    "founder": "V. Sai Kishore",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Hyderabad",
+      "addressRegion": "Telangana",
+      "addressCountry": "IN"
+    },
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "hello@yourdomain.com",
+      "telephone": "+91-XXXXXXXXXX"
+    }],
+    "makesOffer": [{
+      "@type": "Service",
+      "name": "Freight Bill Audit"
+    },{
+      "@type": "Service",
+      "name": "Freight Pay Services"
+    },{
+      "@type": "Service",
+      "name": "Freight Spend Analytics"
+    }]
+  }
+  </script>
+
+  <!-- Minimal JS for year and hash focus -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Improve keyboard focus on anchor navigation
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id=a.getAttribute('href').slice(1);
+        const el=document.getElementById(id);
+        if(el){ el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); }
+      });
+    });
+  </script>
+</body>
+</html>
